@@ -143,6 +143,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   --cp-pad:28px;                          /* deck side padding */
   --cp-seam:rgba(255,255,255,.14);        /* picture / deck seam */
   --cp-aspect:16/9;                       /* set from media.width / media.height */
+  --ease-out:cubic-bezier(0.23,1,0.32,1);
+  --ease-in-out:cubic-bezier(0.77,0,0.175,1);
+  --ease-drawer:cubic-bezier(0.32,0.72,0,1);
 }
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%;background:var(--am-bg);font-family:var(--am-font);color:var(--am-ink);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-variant-numeric:tabular-nums}
@@ -156,9 +159,10 @@ button{font:inherit;color:inherit;margin:0}
 .cp-missing{position:absolute;inset:0;display:none;place-items:center;padding:24px;text-align:center;font-size:11.5px;line-height:1.6;color:var(--am-faint)}
 .cp-media.is-missing .cp-missing{display:grid}
 .cp-media.is-missing video,.cp-media.is-missing img{visibility:hidden}
-.cp-ov{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.cp-cards{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-.cp.is-clean .cp-ov,.cp.is-clean .cp-cards{visibility:hidden}
+.cp-ov{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:1;transition:opacity 150ms var(--ease-out),visibility 0s}
+.cp-cards{position:absolute;inset:0;pointer-events:none;overflow:hidden;opacity:1;transition:opacity 150ms var(--ease-out),visibility 0s}
+.cp.is-clean .cp-ov,.cp.is-clean .cp-cards{opacity:0;visibility:hidden;transition:opacity 150ms var(--ease-out),visibility 0s linear 150ms}
+.cp.is-instant .cp-ov,.cp.is-instant .cp-cards{transition:none}
 .cp-card{position:absolute;left:0;top:0;max-width:var(--cp-card-max,300px);padding:var(--cp-card-py,9px) var(--cp-card-px,13px);border-radius:7px;
   font-size:var(--cp-card-fs,13px);line-height:1.62;font-weight:400;color:rgba(238,243,248,.93);letter-spacing:-.005em;
   background:var(--tint,rgba(14,17,23,.74));-webkit-backdrop-filter:blur(12px) saturate(130%);backdrop-filter:blur(12px) saturate(130%);
@@ -167,21 +171,20 @@ button{font:inherit;color:inherit;margin:0}
 .cp-card b{font-weight:600;color:#fff}
 .cp-card.has-body b::after{content:":"}
 .cp.is-compact .cp-card b::after{content:none}
-.cp-card .cp-ghost{color:transparent}
-.cp.is-compact .cp-card .cp-text,.cp.is-compact .cp-card .cp-ghost{display:none}
+.cp.is-compact .cp-card .cp-text{display:none}
 .cp-pill{position:absolute;top:14px;right:14px;z-index:3;display:inline-flex;align-items:center;gap:8px;height:28px;padding:0 10px 0 9px;border-radius:999px;
   background:var(--am-glass);-webkit-backdrop-filter:var(--am-blur);backdrop-filter:var(--am-blur);border:1px solid var(--am-hair);
-  font-size:11px;color:var(--am-ink-2);cursor:pointer;opacity:.82;transition:opacity .2s,border-color .2s}
-.cp-pill:hover{opacity:1;border-color:var(--am-hair-2)}
-.cp-switch{position:relative;width:20px;height:11px;border-radius:6px;border:1px solid var(--am-hair-2);transition:background .2s}
-.cp-switch::after{content:"";position:absolute;top:1.5px;left:1.5px;width:6px;height:6px;border-radius:50%;background:var(--am-muted);transition:transform .2s,background .2s}
+  font-size:11px;color:var(--am-ink-2);cursor:pointer;opacity:.82;transition:opacity 150ms ease,border-color 150ms ease,transform 140ms var(--ease-out)}
+.cp-pill:active{transform:scale(0.97)}
+.cp-switch{position:relative;width:20px;height:11px;border-radius:6px;border:1px solid var(--am-hair-2);transition:background 180ms ease}
+.cp-switch::after{content:"";position:absolute;top:1.5px;left:1.5px;width:6px;height:6px;border-radius:50%;background:var(--am-muted);transition:transform 180ms var(--ease-out),background 180ms ease}
 .cp-pill[aria-pressed="true"] .cp-switch{background:rgba(255,255,255,.14)}
 .cp-pill[aria-pressed="true"] .cp-switch::after{transform:translateX(9px);background:var(--am-ink)}
 .cp-pill kbd,.cp-kbd{font:inherit;font-size:10px;color:var(--am-faint);border:1px solid var(--am-hair);border-radius:3px;padding:0 4px;line-height:15px}
 .cp-pill .cp-pill-label::before{content:"Overlays"}
 .cp-hint{position:absolute;left:50%;top:50%;z-index:2;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;display:grid;place-items:center;
   background:var(--am-glass);-webkit-backdrop-filter:var(--am-blur);backdrop-filter:var(--am-blur);border:1px solid var(--am-hair);
-  opacity:0;transform:scale(.92);transition:opacity .25s,transform .25s;pointer-events:none}
+  opacity:0;transform:scale(.93);transition:opacity 180ms var(--ease-out),transform 180ms var(--ease-out);pointer-events:none}
 .cp-stage.is-flash .cp-hint{opacity:1;transform:none}
 
 /* Obsidian sound deck */
@@ -190,12 +193,12 @@ button{font:inherit;color:inherit;margin:0}
 .cp-title{min-width:0;color:#8A96A6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cp-title b{font-weight:400;color:#8A96A6}
 .cp-transport{display:flex;align-items:center;gap:14px;white-space:nowrap;color:#D6E0EC}
-.cp-play{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--am-hair-2);background:rgba(255,255,255,.035);cursor:pointer;color:var(--am-ink);padding:0;transition:background .15s,border-color .15s}
-.cp-play:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.28)}
+.cp-play{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--am-hair-2);background:rgba(255,255,255,.035);cursor:pointer;color:var(--am-ink);padding:0;transition:background 150ms ease,border-color 150ms ease,transform 140ms var(--ease-out)}
+.cp-play:active{transform:scale(0.95)}
 .cp-play svg{display:block}
 .cp-shot{display:inline-flex;align-items:center;gap:2px;color:var(--am-ink-2)}
-.cp-shot button{width:22px;height:22px;display:grid;place-items:center;border:0;background:none;border-radius:4px;color:var(--am-muted);cursor:pointer;padding:0}
-.cp-shot button:hover{color:var(--am-ink);background:rgba(255,255,255,.05)}
+.cp-shot button{width:22px;height:22px;display:grid;place-items:center;border:0;background:none;border-radius:4px;color:var(--am-muted);cursor:pointer;padding:0;transition:color 150ms ease,background 150ms ease,transform 140ms var(--ease-out)}
+.cp-shot button:active{transform:scale(0.95)}
 .cp-shot span{display:inline-block;min-width:var(--cp-shot-ch,16ch);text-align:center;color:var(--am-ink-2)}
 .cp-shot span i{font-style:normal;color:var(--am-faint)}
 .cp-sep{color:var(--am-faint)}
@@ -204,24 +207,26 @@ button{font:inherit;color:inherit;margin:0}
 
 /* Roster */
 .cp-roster{list-style:none;margin:0;padding:14px 20px 6px 0;border-right:1px solid rgba(255,255,255,.10);display:grid;grid-auto-rows:minmax(30px,42px);align-content:center;gap:6px;min-height:0}
-.cp-row{--lvl:0;--c:#E9EDF2;position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;min-height:0;padding-right:8px;border-radius:var(--am-radius-sm);border:1px solid transparent;transition:border-color .15s}
+.cp-row{--c:#E9EDF2;position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;min-height:0;padding-right:8px;border-radius:var(--am-radius-sm);border:1px solid transparent;transition:border-color 150ms ease,background 160ms ease}
+.cp-row.is-on{background:rgba(255,255,255,.042)}
 .cp-row.is-solo{border-color:var(--am-hair-2)}
-.cp-row-main{display:grid;grid-template-columns:22px 12px minmax(0,1fr) auto 44px;align-items:center;gap:0 6px;height:100%;min-height:30px;padding:0 4px 0 10px;border:0;background:none;text-align:left;cursor:pointer;border-radius:var(--am-radius-sm)}
-.cp-row-main:hover .cp-file{color:var(--am-ink-2)}
-.cp-row.is-on .cp-row-main:hover .cp-file{color:#fff}
-.cp-idx{font-size:12px;color:rgba(220,232,246,calc(.30 + .68 * var(--lvl)))}
-.cp-dot{width:7px;height:7px;border-radius:50%;border:1.1px solid rgba(130,142,158,.45);background:transparent}
-.cp-row.is-on .cp-dot{border-color:transparent;background:var(--c);opacity:calc(.5 + .5 * var(--lvl));box-shadow:0 0 8px color-mix(in srgb,var(--c) 45%,transparent)}
-.cp-file{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;color:rgba(150,162,178,.42)}
-.cp-row.is-on .cp-file{color:rgba(244,248,252,calc(.38 + .62 * var(--lvl)))}
-.cp-tag{padding-left:12px;font-size:11px;white-space:nowrap;color:rgba(176,190,208,calc(.30 + .62 * var(--lvl)))}
+.cp-row-main{display:grid;grid-template-columns:22px 12px minmax(0,1fr) auto 44px;align-items:center;gap:0 6px;height:100%;min-height:30px;padding:0 4px 0 10px;border:0;background:none;text-align:left;cursor:pointer;border-radius:var(--am-radius-sm);transition:transform 140ms var(--ease-out)}
+.cp-row-main:active{transform:scale(0.985)}
+.cp-idx{font-size:12px;color:rgba(220,232,246,.38);transition:color 160ms ease}
+.cp-row.is-on .cp-idx{color:rgba(220,232,246,.90)}
+.cp-dot{width:7px;height:7px;border-radius:50%;border:1.1px solid rgba(130,142,158,.45);background:transparent;transition:background 160ms ease,border-color 160ms ease,box-shadow 180ms ease}
+.cp-row.is-on .cp-dot{border-color:transparent;background:var(--c);box-shadow:0 0 8px color-mix(in srgb,var(--c) 45%,transparent)}
+.cp-file{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;color:rgba(150,162,178,.46);transition:color 160ms ease}
+.cp-row.is-on .cp-file{color:rgba(244,248,252,.94)}
+.cp-tag{padding-left:12px;font-size:11px;white-space:nowrap;color:rgba(176,190,208,.38);transition:color 160ms ease}
+.cp-row.is-on .cp-tag{color:rgba(176,190,208,.82)}
 .cp-meter{position:relative;height:2px;margin-left:12px;border-radius:1px;background:rgba(255,255,255,.10);overflow:hidden}
-.cp-meter span{position:absolute;inset:0;transform-origin:0 50%;transform:scaleX(var(--lvl));background:color-mix(in srgb,var(--c) 70%,#fff);opacity:calc(.45 + .55 * var(--lvl))}
+.cp-meter span{position:absolute;inset:0;transform-origin:0 50%;transform:scaleX(0);background:color-mix(in srgb,var(--c) 70%,#fff);opacity:.85}
 .cp-row.is-silent .cp-file,.cp-row.is-silent .cp-tag,.cp-row.is-silent .cp-idx{opacity:.38}
 .cp-row.is-silent .cp-meter span{opacity:.2}
 .cp-sm{display:inline-flex;gap:5px;padding-right:0}
-.cp-sm button{width:22px;height:20px;padding:0;border-radius:3px;border:1px solid var(--am-hair);background:transparent;font-size:10.5px;font-weight:500;color:var(--am-faint);cursor:pointer;transition:background .15s,color .15s,border-color .15s}
-.cp-sm button:hover{color:var(--am-ink);border-color:var(--am-hair-2)}
+.cp-sm button{width:22px;height:20px;padding:0;border-radius:3px;border:1px solid var(--am-hair);background:transparent;font-size:10.5px;font-weight:500;color:var(--am-faint);cursor:pointer;transition:background 150ms ease,color 150ms ease,border-color 150ms ease,transform 140ms var(--ease-out)}
+.cp-sm button:active{transform:scale(0.94)}
 .cp-sm .cp-s[aria-pressed="true"]{background:var(--am-ink);border-color:var(--am-ink);color:var(--am-bg)}
 .cp-sm .cp-m[aria-pressed="true"]{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.24);color:var(--am-ink)}
 
@@ -262,7 +267,19 @@ button{font:inherit;color:inherit;margin:0}
   .cp-viz{padding:18px 0 0;margin-top:14px;border-top:1px solid rgba(255,255,255,.10);grid-template-rows:auto 230px 58px}
   .cp-help{display:none}
 }
-@media (prefers-reduced-motion:reduce){.cp-hint,.cp-pill,.cp-switch::after{transition:none}}
+@media (hover:hover) and (pointer:fine){
+  .cp-pill:hover{opacity:1;border-color:var(--am-hair-2)}
+  .cp-play:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.28)}
+  .cp-shot button:hover{color:var(--am-ink);background:rgba(255,255,255,.05)}
+  .cp-row-main:hover .cp-file{color:var(--am-ink-2)}
+  .cp-row.is-on .cp-row-main:hover .cp-file{color:#fff}
+  .cp-sm button:hover{color:var(--am-ink);border-color:var(--am-hair-2)}
+}
+@media (prefers-reduced-motion:reduce){
+  .cp-hint,.cp-pill,.cp-switch::after,.cp-play,.cp-shot button,.cp-row-main,.cp-sm button{transition:opacity 150ms ease,background 150ms ease,color 150ms ease,border-color 150ms ease}
+  .cp-pill:active,.cp-play:active,.cp-shot button:active,.cp-row-main:active,.cp-sm button:active{transform:none}
+  .cp-hint{transform:none}
+}
 </style>
 </head>
 <body>
@@ -314,7 +331,10 @@ const SHOTS = (Array.isArray(DATA.shots) ? DATA.shots : []).slice().sort((a, b) 
 const DUR = Math.max(0.1, +DATA.duration || Math.max(1, ...LAYERS_IN.map((l) => (l.rms10hz ? (l.rms10hz.length - 1) / RATE : 0))));
 const NF = Math.round(DUR * RATE) + 1;
 const BINS = (() => { for (const l of LAYERS_IN) if (Array.isArray(l.ridge10hz) && l.ridge10hz[0]) return l.ridge10hz[0].length; return 36; })();
-const SOUND_ON = 0.065, CARD_ON = 0.045, ACTIVE_ON = 0.08, TYPE_CPS = 68;
+const SOUND_ON = 0.065, CARD_ENTER = 0.10, CARD_EXIT = 0.055, ACTIVE_ON = 0.08;
+const reduceMQ = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+let reducedMotion = !!(reduceMQ && reduceMQ.matches);
+if (reduceMQ && reduceMQ.addEventListener) reduceMQ.addEventListener('change', (e) => { reducedMotion = e.matches; state.dirty = true; wake(); });
 const ROW_SWITCHES = Math.min(LAYERS_IN.length, 9);
 
 function hash01(n) { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); }
@@ -473,19 +493,19 @@ function play() {
   if (clockLive()) clockEl.play().catch(() => { // autoplay policy: retry muted, stems carry nothing
     if (isVideo) { mediaEl.muted = true; mediaEl.play().catch(() => pause()); }
   });
-  syncStems(now(), true); flash(); renderTransport(); state.dirty = true;
+  syncStems(now(), true); renderTransport(); state.dirty = true; wake();
 }
 function pause() {
   if (!state.playing) return;
   timerBase = now(); state.playing = false;
   if (clockLive()) clockEl.pause();
   for (const L of layers) if (L.stem) L.stem.pause();
-  flash(); renderTransport(); state.dirty = true;
+  renderTransport(); state.dirty = true; wake();
 }
 function togglePlay(force) { const want = force == null ? !state.playing : !!force; want ? play() : pause(); return state.playing; }
 function setTime(t) {
   t = clamp(+t || 0, 0, DUR);
-  state.t = t; timerBase = t; timerPerf = performance.now(); state.snap = true; state.dirty = true;
+  state.t = t; timerBase = t; timerPerf = performance.now(); state.snap = true; state.dirty = true; wake();
   let p = Promise.resolve();
   if (clockLive()) {
     if (isVideo && mediaEl.readyState >= 1) p = new Promise((res) => { const done = () => { mediaEl.removeEventListener('seeked', done); res(); }; mediaEl.addEventListener('seeked', done); setTimeout(done, 2500); });
@@ -495,26 +515,21 @@ function setTime(t) {
   return p.then(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
 }
 
-/* ---------- 3. Overlay: rings, anchors, leaders, typewriter cards ------ */
+/* ---------- 3. Overlay: rings, anchors, leaders, coherent pop-in cards - */
 const ov = $('cp-ov'), octx = ov.getContext('2d'), cardsBox = $('cp-cards');
 let SW = 0, SH = 0, DPR = 1, rect = { x: 0, y: 0, w: 1, h: 1 }, U = 1, compact = false;
 for (const L of layers) {
   const el = document.createElement('div'); el.className = 'cp-card';
-  const b = document.createElement('b'), vis = document.createElement('span'), ghost = document.createElement('span');
-  vis.className = 'cp-text'; ghost.className = 'cp-ghost';
-  b.textContent = L.label; if (L.body) el.classList.add('has-body'); ghost.textContent = L.body ? ' ' + L.body : '';
-  el.append(b, vis, ghost); cardsBox.append(el);
-  Object.assign(L, { card: el, cardVis: vis, cardGhost: ghost, shown: -1, cw: 0, ch: 0, cx: null, cy: null });
+  const b = document.createElement('b'), txt = document.createElement('span');
+  txt.className = 'cp-text';
+  b.textContent = L.label; if (L.body) { el.classList.add('has-body'); txt.textContent = ' ' + L.body; }
+  el.append(b, txt); cardsBox.append(el);
+  Object.assign(L, { card: el, cw: 0, ch: 0, cx: null, cy: null, active: false, vis: 0 });
 }
 let pillBox = null;
 function pillRect() { return pillBox; }
 function measurePill() { const p = $('cp-ov-toggle'), s = stage.getBoundingClientRect(), r = p.getBoundingClientRect(); pillBox = r.width ? { x0: r.left - s.left, y0: r.top - s.top, x1: r.right - s.left, y1: r.bottom - s.top } : null; }
 function measureCards() { for (const L of layers) { L.cw = L.card.offsetWidth; L.ch = L.card.offsetHeight; } }
-function setTypewriter(L, n) { // keep the full text laid out (ghost) so the card never reflows while typing
-  if (L.shown === n) return; L.shown = n;
-  const full = L.body ? ' ' + L.body : '';
-  L.cardVis.textContent = full.slice(0, n); L.cardGhost.textContent = full.slice(n);
-}
 function layout() {
   const r = stage.getBoundingClientRect(); SW = r.width; SH = r.height; DPR = Math.min(2.5, window.devicePixelRatio || 1);
   const a = mediaW / mediaH; let w = SW, h = SW / a; if (h > SH) { h = SH; w = SH * a; }
@@ -587,50 +602,68 @@ function sampleScene(t) {
     }
   } catch (e) { sampleOK = false; } // file:// or cross-origin media taints the canvas: keep neutral tints
 }
-function drawOverlay(t) {
+function drawOverlay(t, dt) {
   const ctx = octx; ctx.setTransform(DPR, 0, 0, DPR, 0, 0); ctx.clearRect(0, 0, SW, SH);
-  const live = [];
+  const live = []; let animating = false;
   for (const L of layers) {
-    const lvl = rmsAt(L, t), va = state.overlays && audible(L.li) ? smooth((lvl - CARD_ON) / 0.14) : 0;
-    if (va <= 0.003) { if (L.card.style.opacity !== '0') L.card.style.opacity = '0'; L.cx = null; continue; }
+    const lvl = rmsAt(L, t), canShow = state.overlays && audible(L.li);
+    if (state.snap) L.active = canShow && lvl >= CARD_ENTER;
+    else L.active = canShow && (L.active ? lvl >= CARD_EXIT : lvl >= CARD_ENTER);
+    const target = L.active ? 1 : 0;
+    if (state.snap) L.vis = target;
+    else if (L.vis !== target) {
+      const rate = reducedMotion ? 26 : (target > L.vis ? 22 : 28);
+      L.vis += (target - L.vis) * (1 - Math.exp(-dt * rate));
+      if (Math.abs(target - L.vis) < 0.004) L.vis = target; else animating = true;
+    }
+    if (L.vis <= 0.004) { if (L.card.style.opacity !== '0') L.card.style.opacity = '0'; L.cx = null; continue; }
+    const ease = reducedMotion ? L.vis : (1 - Math.pow(1 - L.vis, 3));
     const [nx, ny] = posAt(L, t), ox = rect.x + nx * rect.w, oy = rect.y + ny * rect.h;
-    const full = L.body ? L.body.length + 1 : 0, n = compact ? 0 : Math.min(full, Math.floor(elapsedAt(L, t) * TYPE_CPS));
-    setTypewriter(L, n);
     let x, y;
     if (L.cardPos) { x = rect.x + L.cardPos[0] * rect.w; y = rect.y + L.cardPos[1] * rect.h; }
     else { x = ox + L.cardOffset[0] * rect.w - L.cw / 2; y = oy + L.cardOffset[1] * rect.h - L.ch / 2; }
     if (compact && !L.cardPos) { const r0 = L.radius * U * 1.35 + 10; x = ox < SW / 2 ? ox + r0 : ox - r0 - L.cw; y = oy - L.ch / 2; }
-    live.push({ L, lvl, va, ox, oy, r: L.radius * U * (0.94 + 0.14 * lvl) * (compact ? 1.35 : 1), x, y, w: L.cw, h: L.ch });
+    const breathe = reducedMotion ? 1 : (0.96 + 0.10 * lvl);
+    const rPop = reducedMotion ? 1 : (0.92 + 0.08 * ease);
+    live.push({ L, lvl, va: ease, ox, oy, r: L.radius * U * breathe * rPop * (compact ? 1.35 : 1), x, y, w: L.cw, h: L.ch });
   }
   resolveCards(live);
   const pr = pillRect();
   for (const c of live) if (pr && c.x < pr.x1 + 6 && c.x + c.w > pr.x0 - 6 && c.y < pr.y1 + 6 && c.y + c.h > pr.y0 - 6) c.y = Math.min(SH - c.h - 4, pr.y1 + 6);
-  for (const c of live) { // gentle easing while playing, exact on seek / pause
-    const L = c.L, k = state.snap || L.cx == null ? 1 : 0.28;
+  const trackK = state.snap || reducedMotion ? 1 : (1 - Math.exp(-dt * 18));
+  for (const c of live) { // delta-time damped tracking while playing, exact on seek/pause
+    const L = c.L, k = L.cx == null ? 1 : trackK;
     L.cx = L.cx == null ? c.x : L.cx + (c.x - L.cx) * k; L.cy = L.cy == null ? c.y : L.cy + (c.y - L.cy) * k;
+    if (!state.snap && (Math.abs(c.x - L.cx) > 0.25 || Math.abs(c.y - L.cy) > 0.25)) animating = true;
     c.x = L.cx; c.y = L.cy;
-    L.card.style.transform = 'translate3d(' + c.x.toFixed(1) + 'px,' + c.y.toFixed(1) + 'px,0)';
+    const sc = reducedMotion ? 1 : (0.95 + 0.05 * c.va);
+    const oxRel = clamp(c.ox - c.x, 0, c.w), oyRel = clamp(c.oy - c.y, 0, c.h);
+    L.card.style.transformOrigin = oxRel.toFixed(0) + 'px ' + oyRel.toFixed(0) + 'px';
+    L.card.style.transform = sc === 1 ? ('translate3d(' + c.x.toFixed(1) + 'px,' + c.y.toFixed(1) + 'px,0)') : ('translate3d(' + c.x.toFixed(1) + 'px,' + c.y.toFixed(1) + 'px,0) scale(' + sc.toFixed(4) + ')');
     L.card.style.opacity = c.va.toFixed(3);
   }
   const dotR = clamp(3.6 * Math.max(U, 0.9), 2.6, 4.6);
-  for (const c of live) { // razor-thin breathing ring with dark under-stroke
-    const rc = c.L.ring, ra = ((145 + 95 * c.lvl) / 255) * c.va;
+  for (const c of live) { // razor-thin ring with dark under-stroke
+    const rc = c.L.ring, ra = ((155 + 85 * c.lvl) / 255) * c.va;
     ctx.beginPath(); ctx.arc(c.ox, c.oy + 0.6, c.r, 0, Math.PI * 2); ctx.lineWidth = 2.4; ctx.strokeStyle = 'rgba(0,0,0,' + (0.3 * ra).toFixed(3) + ')'; ctx.stroke();
     ctx.beginPath(); ctx.arc(c.ox, c.oy, c.r, 0, Math.PI * 2); ctx.lineWidth = 1.25; ctx.strokeStyle = 'rgba(' + rc.join(',') + ',' + ra.toFixed(3) + ')'; ctx.stroke();
   }
-  for (const c of live) { // straight white leader from the hollow anchor to the card edge
+  for (const c of live) { // straight white leader extending smoothly from hollow anchor to card edge
     const [lx, ly] = leaderAnchor(c, c.ox, c.oy), dx = lx - c.ox, dy = ly - c.oy, d = Math.hypot(dx, dy);
     if (d < dotR + 2) continue;
     const sx = c.ox + (dx / d) * dotR, sy = c.oy + (dy / d) * dotR, la = 0.92 * c.va;
+    const ext = reducedMotion ? 1 : c.va;
+    const ex = sx + (lx - sx) * ext, ey = sy + (ly - sy) * ext;
     ctx.lineCap = 'round';
-    ctx.beginPath(); ctx.moveTo(sx, sy + 1); ctx.lineTo(lx, ly + 1); ctx.lineWidth = 2.2; ctx.strokeStyle = 'rgba(0,0,0,' + (0.3 * la).toFixed(3) + ')'; ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(lx, ly); ctx.lineWidth = 1.4; ctx.strokeStyle = 'rgba(255,255,255,' + la.toFixed(3) + ')'; ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(sx, sy + 1); ctx.lineTo(ex, ey + 1); ctx.lineWidth = 2.2; ctx.strokeStyle = 'rgba(0,0,0,' + (0.3 * la).toFixed(3) + ')'; ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(ex, ey); ctx.lineWidth = 1.4; ctx.strokeStyle = 'rgba(255,255,255,' + la.toFixed(3) + ')'; ctx.stroke();
   }
   for (const c of live) { // hollow centre anchor ○
     ctx.beginPath(); ctx.arc(c.ox, c.oy, dotR, 0, Math.PI * 2);
     ctx.fillStyle = 'rgba(8,9,12,' + (0.55 * c.va).toFixed(3) + ')'; ctx.fill();
     ctx.lineWidth = 1.5; ctx.strokeStyle = 'rgba(255,255,255,' + (0.96 * c.va).toFixed(3) + ')'; ctx.stroke();
   }
+  return animating;
 }
 
 /* ---------- 4. Deck: roster, spectrum ridges, Arc scrubber ------------- */
@@ -648,7 +681,7 @@ for (const L of layers) {
   s.addEventListener('click', () => { state.focus = L.li; soloIdx(L.li); });
   m.addEventListener('click', () => { state.focus = L.li; muteIdx(L.li); });
   li.addEventListener('pointerenter', () => { state.focus = L.li; });
-  Object.assign(L, { row: li, rowMain: main, rowS: s, rowM: m, rowOn: null, rowLvl: -1 });
+  Object.assign(L, { row: li, rowMain: main, rowS: s, rowM: m, meterBar: li.querySelector('.cp-meter span'), rowOn: null, rowLvl: -1 });
   roster.append(li);
 }
 function renderSoloMute() {
@@ -657,12 +690,12 @@ function renderSoloMute() {
     L.row.classList.toggle('is-solo', so); L.row.classList.toggle('is-muted', mu); L.row.classList.toggle('is-silent', !audible(L.li));
     L.rowMain.setAttribute('aria-pressed', String(so)); L.rowS.setAttribute('aria-pressed', String(so)); L.rowM.setAttribute('aria-pressed', String(mu));
   }
-  arcCache = null; updateMix(); writeHash();
+  arcCache = null; updateMix(); writeHash(); wake();
 }
 function updateRoster(t) {
   for (const L of layers) {
     const lvl = rmsAt(L, t), on = lvl > 0.07, q = Math.round(lvl * 100) / 100;
-    if (q !== L.rowLvl) { L.rowLvl = q; L.row.style.setProperty('--lvl', q.toFixed(2)); L.row.style.background = lvl > 0.12 ? 'rgba(255,255,255,' + (0.024 + 0.04 * lvl).toFixed(3) + ')' : ''; }
+    if (q !== L.rowLvl) { L.rowLvl = q; L.meterBar.style.transform = 'scaleX(' + q.toFixed(2) + ')'; }
     if (on !== L.rowOn) { L.rowOn = on; L.row.classList.toggle('is-on', on); }
   }
 }
@@ -781,13 +814,14 @@ function muteIdx(li, on) {
   renderSoloMute();
 }
 function clearSoloMute() { state.solo.clear(); state.mute.clear(); renderSoloMute(); }
-function toggleOverlays(force) {
+function toggleOverlays(force, instant) {
   state.overlays = force == null ? !state.overlays : !!force;
+  cpEl.classList.toggle('is-instant', !!instant);
   cpEl.classList.toggle('is-clean', !state.overlays); $('cp-ov-toggle').setAttribute('aria-pressed', String(state.overlays));
-  state.dirty = true; writeHash(); return state.overlays;
+  state.dirty = true; writeHash(); wake(); return state.overlays;
 }
-$('cp-ov-toggle').addEventListener('click', (e) => { e.stopPropagation(); toggleOverlays(); });
-stage.addEventListener('click', () => togglePlay());
+$('cp-ov-toggle').addEventListener('click', (e) => { e.stopPropagation(); toggleOverlays(null, false); });
+stage.addEventListener('click', () => { togglePlay(); flash(); });
 $('cp-play').addEventListener('click', () => togglePlay());
 $('cp-prev').addEventListener('click', () => jumpShot(-1));
 $('cp-next').addEventListener('click', () => jumpShot(1));
@@ -798,7 +832,7 @@ document.addEventListener('keydown', (e) => {
   else if (k === 'ArrowLeft' || k === 'ArrowRight') { e.preventDefault(); const d = k === 'ArrowLeft' ? -1 : 1; if (e.shiftKey || !SHOTS.length) setTime(now() + d * 2); else jumpShot(d); }
   else if (/^[1-9]$/.test(k)) { const li = +k - 1; if (li < layers.length) { state.focus = li; soloIdx(li); } }
   else if (k === '0') clearSoloMute();
-  else if (k === 'o' || k === 'O') toggleOverlays();
+  else if (k === 'o' || k === 'O') toggleOverlays(null, true);
   else if (k === 's' || k === 'S') soloIdx(state.focus);
   else if (k === 'm' || k === 'M') muteIdx(state.focus);
   else if (k === 'Home') { e.preventDefault(); setTime(0); }
@@ -822,35 +856,41 @@ function readHash() {
   if (p.get('overlays') === '0') state.overlays = false;
 }
 
-/* ---------- Render loop ------------------------------------------------ */
-let lastT = -1, settle = 0;
-function frame() {
+/* ---------- Render loop (demand-driven rAF, dt-damped) ----------------- */
+let lastT = -1, settle = 0, rafId = 0, lastFrameMs = 0;
+function wake() { if (!rafId) { lastFrameMs = performance.now(); rafId = requestAnimationFrame(frame); } }
+function frame(ts) {
+  rafId = 0;
+  const nowMs = ts || performance.now();
+  const dt = lastFrameMs ? clamp((nowMs - lastFrameMs) / 1000, 0.001, 0.05) : (1 / 60);
+  lastFrameMs = nowMs;
   let t = now();
   if (state.playing && t >= DUR - 0.001 && !clockLive()) { if (DATA.loop) { setTime(0); t = 0; } else { timerBase = DUR; pause(); t = DUR; } }
   state.t = t;
   if (state.playing) syncStems(t, false);
-  if (performance.now() - lastSample > 240) { lastSample = performance.now(); sampleScene(t); }
+  if (nowMs - lastSample > 240) { lastSample = nowMs; sampleScene(t); }
+  let animating = false;
   if (state.playing || state.dirty || t !== lastT || settle > 0) {
-    drawOverlay(t); drawSpectrum(t); drawArc(t); updateRoster(t); updateHeader(t);
-    settle = state.playing ? 12 : Math.max(0, settle - 1); state.dirty = false; lastT = t;
-    if (!state.playing) state.snap = true;
+    animating = drawOverlay(t, dt); drawSpectrum(t); drawArc(t); updateRoster(t); updateHeader(t);
+    settle = state.playing ? 6 : (animating ? 2 : Math.max(0, settle - 1)); state.dirty = false; lastT = t;
+    if (!state.playing) state.snap = false;
   }
-  requestAnimationFrame(frame);
+  if (state.playing || state.dirty || animating || settle > 0) rafId = requestAnimationFrame(frame);
 }
 
 readHash();
 timerBase = state.t;
-toggleOverlays(state.overlays);
+toggleOverlays(state.overlays, true);
 renderSoloMute(); renderTransport();
-new ResizeObserver(() => layout()).observe(stage);
-new ResizeObserver(() => { sizeDeckCanvases(); state.dirty = true; }).observe(spec);
+new ResizeObserver(() => { layout(); wake(); }).observe(stage);
+new ResizeObserver(() => { sizeDeckCanvases(); state.dirty = true; wake(); }).observe(spec);
 layout();
 const fontsReady = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
-fontsReady.then(() => { measureCards(); state.dirty = true; });
-requestAnimationFrame(frame);
+fontsReady.then(() => { measureCards(); state.dirty = true; wake(); });
+wake();
 
 const ready = Promise.all([fontsReady, Promise.race([readyMedia, new Promise((r) => setTimeout(r, 8000))])])
-  .then(() => setTime(timerBase)).then(() => { sampleScene(state.t); state.dirty = true; return new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))); });
+  .then(() => setTime(timerBase)).then(() => { sampleScene(state.t); state.dirty = true; wake(); return new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))); });
 
 window.CompositionPreview = Object.freeze({
   ready, setTime, togglePlay, play, pause, toggleOverlays,
