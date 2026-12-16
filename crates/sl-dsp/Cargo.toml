@@ -1,0 +1,18 @@
+[package]
+name = "sl-dsp"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+serde.workspace = true
+thiserror.workspace = true
+symphonia.workspace = true
+rustfft.workspace = true
+ebur128.workspace = true
+png.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

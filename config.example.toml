@@ -1,0 +1,25 @@
+# Copy to ~/.config/sound-library/config.toml and adjust paths for your machine.
+# Source library roots are treated as strictly read-only.
+
+# Rebuildable index, vector shards, previews, and image caches.
+data_root = "/path/to/cache/sound-library"
+
+# Durable SQLite ledger for A/B comparisons, review choices, and mix recipes.
+ledger_path = "/path/to/sound-library-ledger/ledger.sqlite"
+
+# Absolute path to worker/run-worker.sh in your clone (required for auto-starting
+# semantic embeddings when the `sound-library` binary is installed in ~/.local/bin).
+# Alternatively, export SOUND_LIBRARY_WORKER=/path/to/sound-library/worker/run-worker.sh.
+worker_program = "/path/to/sound-library/worker/run-worker.sh"
+
+# Optional overrides:
+# journal_mode = "auto" # "auto" | "wal" | "rollback"
+# image_cache_mib = 512
+# worker_socket = "/path/to/cache/sound-library/worker.sock"
+
+[[libraries]]
+id = "water"
+name = "Example Water Library"
+root = "/path/to/sound-libraries/example-water"
+# Optional Soundminer/UCS spreadsheet relative to `root`:
+# sheet = "Example_Water_Metadata.xls"

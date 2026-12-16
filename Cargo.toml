@@ -1,0 +1,51 @@
+[workspace]
+resolver = "2"
+members = ["crates/sl-core", "crates/sl-dsp", "crates/sl-catalog", "crates/sl-vector", "crates/sl-query", "crates/sl-ledger", "crates/sl-review", "crates/sl-mix", "crates/sl-cli"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.89"
+license = "MIT"
+description = "Local-first semantic sound library indexer, acoustic analyzer, A/B review server, and deterministic mix engine"
+publish = false
+
+[workspace.dependencies]
+sl-core = { path = "crates/sl-core" }
+sl-dsp = { path = "crates/sl-dsp" }
+sl-catalog = { path = "crates/sl-catalog" }
+sl-ledger = { path = "crates/sl-ledger" }
+sl-review = { path = "crates/sl-review" }
+sl-vector = { path = "crates/sl-vector" }
+sl-query = { path = "crates/sl-query" }
+sl-mix = { path = "crates/sl-mix" }
+
+anyhow = "1"
+thiserror = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.8"
+clap = { version = "4", features = ["derive"] }
+rusqlite = { version = "0.44", features = ["bundled"] }
+blake3 = "1"
+calamine = "0.40"
+symphonia = { version = "0.5", default-features = false, features = ["wav", "pcm"] }
+rustfft = "6"
+ebur128 = "0.1"
+png = "0.17"
+tempfile = "3"
+half = "2"
+usearch = "2.26"
+
+[profile.release]
+opt-level = 3
+debug = false
+lto = "thin"
+codegen-units = 4
+
+# Tests decode and analyse audio; an unoptimised DSP build makes them slow.
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 3

@@ -1,0 +1,42 @@
+# Rust build output
+/target/
+**/*.rs.bk
+
+# Python caches and local virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+.breakdown-venv/
+.pytest_cache/
+
+# Local config, secrets, sockets, and logs
+config.toml
+.env
+.env.local
+*.sock
+*.sock.lock
+*.log
+
+# Local audio, media renders, vectors, weights, and databases
+*.wav
+*.wave
+*.aif
+*.aiff
+*.flac
+*.m4a
+*.mp4
+*.mp3
+*.webm
+*.ogg
+*.f16
+*.usearch
+*.safetensors
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite-journal
+
+# Local editor and OS files
+.DS_Store
+._*
+.cargo/config.toml

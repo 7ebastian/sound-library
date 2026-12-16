@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0d0f11">
+<title>Sound comparison</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/review.css">
+</head>
+<body>
+<main class="page" id="page" data-phase="loading">
+  <header class="head">
+    <div class="head-text">
+      <p class="overline" id="overline">Sound comparison</p>
+      <h1 id="title">Loading</h1>
+      <p class="question" id="question" hidden></p>
+    </div>
+    <p class="verdict" id="verdict" data-state="open"></p>
+  </header>
+
+  <div class="notice" id="notice" role="alert" hidden>
+    <p id="notice-text"></p>
+    <button type="button" class="quiet" id="notice-dismiss">Dismiss</button>
+  </div>
+
+  <section class="candidates" id="candidates" aria-label="Candidates"></section>
+  <p class="media-hint" id="media-hint" hidden></p>
+
+  <section class="listen" aria-label="Playback">
+    <div class="wave" id="wave" role="slider" tabindex="0" aria-label="Playback position"
+         aria-valuemin="0" aria-valuemax="0" aria-valuenow="0" aria-valuetext="0:00.0">
+      <canvas id="wave-canvas" aria-hidden="true"></canvas>
+      <p class="wave-message" id="wave-message" hidden></p>
+    </div>
+    <div class="transport">
+      <button type="button" class="play" id="play" disabled>
+        <svg class="icon icon-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg>
+        <svg class="icon icon-stop" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5h9v9h-9z"/></svg>
+        <span id="play-label">Play</span>
+      </button>
+      <p class="time" id="time" aria-hidden="true"><span id="time-now">0:00.0</span><span class="time-total" id="time-total"> / 0:00.0</span></p>
+      <div class="toggles">
+        <button type="button" class="toggle" id="loop" aria-pressed="true">Loop</button>
+        <div class="segmented" id="context" role="group" aria-label="Listening context" hidden>
+          <button type="button" data-context="solo" aria-pressed="true">Solo</button>
+          <button type="button" data-context="scene" aria-pressed="false">In scene</button>
+        </div>
+        <button type="button" class="toggle" id="level" aria-pressed="true">Level match</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="decide" aria-label="Decision">
+    <div class="note">
+      <label for="note">Notes</label>
+      <textarea id="note" rows="2" maxlength="2000" placeholder="What you hear, or why"></textarea>
+    </div>
+    <div class="actions">
+      <button type="button" class="primary" id="use" disabled>Use this</button>
+      <button type="button" id="none" disabled>None of these</button>
+      <button type="button" id="save-note" hidden>Save note</button>
+      <button type="button" class="quiet" id="undo" disabled>Undo</button>
+    </div>
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+  </section>
+
+  <footer class="keys" id="keys" aria-label="Keyboard shortcuts"></footer>
+</main>
+<script src="/review.js" defer></script>
+</body>
+</html>

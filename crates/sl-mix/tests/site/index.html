@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mix manifest check</title>
+</head>
+<body>
+<h1>Mix manifest check</h1>
+<p>Loads <code>manifest.json</code> and the files it names from this folder, decodes them and applies the loop crossfade the way the player does.</p>
+<pre id="result">loading</pre>
+<script>
+// Everything is fetched relative to this page: the manifest and the bare file
+// names inside it. Nothing else is requested.
+async function check() {
+  const manifest = await (await fetch("manifest.json")).json();
+  const assets = [];
+  for (const asset of manifest.assets) {
+    const row = { role: asset.role, variant: asset.variant, kind: asset.kind, file: asset.file };
+    const response = await fetch(asset.file);
+    if (!response.ok) {
+      assets.push({ ...row, ok: false, error: "status " + response.status });
+      continue;
+    }
+    const context = new OfflineAudioContext(asset.channels, 1, asset.sample_rate);
+    const buffer = await context.decodeAudioData(await response.arrayBuffer());
+    row.decoded_frames = buffer.length;
+    row.decoded_channels = buffer.numberOfChannels;
+    row.frames_match = buffer.length === asset.frames && buffer.numberOfChannels === asset.channels;
+    row.ok = row.frames_match && asset.start_offset < buffer.length;
+    if (asset.kind === "loop") {
+      const n = asset.crossfade_frames;
+      row.reaches_loop_end = buffer.length >= asset.loop_end;
+      row.ok = row.ok && row.reaches_loop_end && n <= asset.loop_start;
+      if (row.ok) {
+        let wrap = 0, sum = 0, count = 0;
+        for (let c = 0; c < buffer.numberOfChannels; c++) {
+          const x = buffer.getChannelData(c);
+          for (let i = 0; i < n; i++) {
+            const t = Math.PI / 2 * i / n;
+            x[asset.loop_end - n + i] = x[asset.loop_end - n + i] * Math.cos(t) + x[asset.loop_start - n + i] * Math.sin(t);
+          }
+          wrap = Math.max(wrap, Math.abs(x[asset.loop_start] - x[asset.loop_end - 1]));
+          for (let i = 1; i < 256; i++) {
+            const a = x[asset.loop_start + i] - x[asset.loop_start + i - 1];
+            const b = x[asset.loop_end - i] - x[asset.loop_end - i - 1];
+            sum += a * a + b * b;
+            count += 2;
+          }
+        }
+        row.wrap_step = wrap;
+        row.typical_step = Math.sqrt(sum / count);
+      }
+    }
+    assets.push(row);
+  }
+  return {
+    ok: assets.length === manifest.assets.length && assets.every((a) => a.ok),
+    schema: manifest.schema,
+    revision: manifest.revision,
+    assets,
+  };
+}
+
+check()
+  .catch((error) => ({ ok: false, error: String(error) }))
+  .then((result) => {
+    document.getElementById("result").textContent = JSON.stringify(result, null, 2);
+    document.title = result.ok ? "Mix manifest check: ok" : "Mix manifest check: failed";
+    // A test server collects the result here. A plain static host answers
+    // with an error, which is ignored.
+    return fetch("report", { method: "POST", body: JSON.stringify(result) }).catch(() => {});
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+[package]
+name = "sl-vector"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+blake3.workspace = true
+half.workspace = true
+usearch.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

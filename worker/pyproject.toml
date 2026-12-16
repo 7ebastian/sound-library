@@ -1,0 +1,30 @@
+[project]
+name = "sl-worker"
+version = "0.1.0"
+description = "Warm local CLAP2-Small audio/text embedding worker for sound-library (Unix socket, no network after first download)."
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "open_clip_torch>=4.2.1",
+    "torch>=2.6",
+    "numpy>=2.0",
+    "huggingface_hub>=0.30",
+    "soundfile>=0.13",
+]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.uv]
+# Not installed as a package: run from this folder with `python -m sl_worker.server`.
+package = false
+# Copy mode stays compatible with external exFAT volumes that lack hard links.
+link-mode = "copy"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+markers = [
+    "model: loads the real CLAP2-Small checkpoint (deselect with -m 'not model')",
+]
+# no cacheprovider: keeps .pytest_cache out of the project folder
+addopts = "-ra -p no:cacheprovider"
