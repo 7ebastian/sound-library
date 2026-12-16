@@ -61,16 +61,6 @@ def build_fonts(scale: float = 2.0, font_family: str = "geist-mono") -> dict[str
         p = ASSETS_FONTS_DIR / "GeistMono-VF.ttf"
         reg = lambda sz: _load_font(p, int(sz * S), wght=400)
         bld = lambda sz: _load_font(p, int(sz * S), wght=600)
-    elif fam == "dm-mono" and (ASSETS_FONTS_DIR / "DMMono-Regular.ttf").exists():
-        p_reg = ASSETS_FONTS_DIR / "DMMono-Regular.ttf"
-        p_bld = ASSETS_FONTS_DIR / "DMMono-Medium.ttf"
-        reg = lambda sz: _load_font(p_reg, int(sz * S))
-        bld = lambda sz: _load_font(p_bld, int(sz * S))
-    elif fam == "ibm-plex-mono" and (ASSETS_FONTS_DIR / "IBMPlexMono-Regular.ttf").exists():
-        p_reg = ASSETS_FONTS_DIR / "IBMPlexMono-Regular.ttf"
-        p_bld = ASSETS_FONTS_DIR / "IBMPlexMono-SemiBold.ttf"
-        reg = lambda sz: _load_font(p_reg, int(sz * S))
-        bld = lambda sz: _load_font(p_bld, int(sz * S))
     else:
         reg = lambda sz: _load_font(FONT_MONO_TTC, int(sz * S), index=0)
         bld = lambda sz: _load_font(FONT_MONO_TTC, int(sz * S), index=1)

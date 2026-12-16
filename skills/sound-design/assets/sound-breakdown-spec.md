@@ -6,7 +6,7 @@ Reusable, local-only (NumPy + Pillow + FFmpeg) video breakdown template that tur
 
 1. **Object-locked overlays directly on the picture:**
    - Single razor-thin circle locked to each sounding object, subtly tinted from the local scene pixels and breathing gently with that layer's live audio RMS.
-   - Crisp hollow center anchor dot (`○`) with one straight white leader line to a translucent frosted, scene-tinted rounded monospace card (bundled OFL `Geist Mono` default, with `DM Mono` and `IBM Plex Mono` options, sentence case with minimal ALL CAPS).
+   - Crisp hollow center anchor dot (`○`) with one straight white leader line to a translucent frosted, scene-tinted rounded monospace card (bundled OFL `Geist Mono`, sentence case with minimal ALL CAPS).
    - Real-time typewriter reveal triggered when each sound layer enters the mix, fading out cleanly when silent, with automatic circle-aware and card-aware repulsion so cards stay clear of every active circle and frame edge.
    - Built-in `track_bright_object(...)` helper for smooth frame-by-frame pixel locking on luminous moving subjects (plus smoothstep keyframe tracks for environmental landmarks).
 2. **Extended obsidian sound deck directly underneath the picture (zero picture obfuscation):**
