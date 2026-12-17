@@ -1,6 +1,10 @@
-# sound-library
+<img src="docs/media/soundings.png" width="104" height="104" alt="">
 
-Most games, interactive demos, and AI videos look sharp and sound flat or silent because finding the right sound takes hours. You buy a sound library, open a folder of 10,000 poorly named WAV files, and spend an afternoon scrubbing through long recordings to find one clean 4-second loop. `sound-library` turns your local sound folders into a searchable, playable toolkit that both you and your coding agent can use. It splits long recordings into useful moments, searches them by plain English or matching sound with a local offline AI model, auditions finalists, mixes loop-safe assets for games or video, and builds interactive acoustic maps and live composition previews. Everything runs on your machine, your source folders stay strictly read-only, and your recordings never leave your computer.
+# Soundings
+
+Give your coding agent a photograph, a video or a game scene and ask what it should sound like. Soundings helps it search your own recordings, pick out useful moments and layer them into a scene you can hear and revise. Ask for the waves to feel farther away, or the water at your feet to come closer. You can listen to the whole mix or solo a layer in the browser. Search runs locally and leaves your original files untouched.
+
+The command is `sound-library`. The two agent skills are `$sound-library` for finding recordings and `$sound-design` for composing with them.
 
 ---
 
