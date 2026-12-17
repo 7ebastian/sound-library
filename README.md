@@ -6,6 +6,15 @@ Give your coding agent a photograph, a video or a game scene and ask what it sho
 
 The command is `sound-library`. The two agent skills are `$sound-library` for finding recordings and `$sound-design` for composing with them.
 
+## From one photograph to a soundscape
+
+What does a concrete lighthouse sound like from the rocks below?
+
+1. **[Find the sounds](https://github.com/7ebastian/sound-library/releases/download/v0.1.0/Soundings.Find.the.Sounds.mp4)** · 50 seconds. Watch the agent search for water at your feet, distant breakers and something that could make the tower sound hollow. It saves six recordings and their edit points.
+2. **[Compose the scene](https://github.com/7ebastian/sound-library/releases/download/v0.1.0/Soundings.Compose.the.Scene.mp4)** · 1 minute 12 seconds. Hear how a bowed cymbal slowed to 40% becomes the voice of the tower. The full mix plays without narration from 0:42.
+
+Both downloads include optional English captions.
+
 ---
 
 ## Install with a coding agent
