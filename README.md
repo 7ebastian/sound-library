@@ -10,8 +10,13 @@ The command is `sound-library`. The two agent skills are `$sound-library` for fi
 
 What does a concrete lighthouse sound like from the rocks below?
 
-1. **[Find the sounds](https://github.com/7ebastian/sound-library/releases/download/v0.1.0/Soundings.Find.the.Sounds.mp4)** · 50 seconds. Watch the agent search for water at your feet, distant breakers and something that could make the tower sound hollow. It saves six recordings and their edit points.
-2. **[Compose the scene](https://github.com/7ebastian/sound-library/releases/download/v0.1.0/Soundings.Compose.the.Scene.mp4)** · 1 minute 12 seconds. Hear how a bowed cymbal slowed to 40% becomes the voice of the tower. The full mix plays without narration from 0:42.
+**[Find the sounds](https://github.com/7ebastian/sound-library/releases/download/v0.1.0/Soundings.Find.the.Sounds.mp4)** · 50 seconds. Watch the agent search for water at your feet, distant breakers and something that could make the tower sound hollow. It saves six recordings and their edit points.
+
+https://github.com/user-attachments/assets/113201e8-1ed7-4593-abac-73087b1ea71c
+
+**[Compose the scene](https://github.com/7ebastian/sound-library/releases/download/v0.1.0/Soundings.Compose.the.Scene.mp4)** · 1 minute 12 seconds. Hear how a bowed cymbal slowed to 40% becomes the voice of the tower. The full mix plays without narration from 0:42.
+
+https://github.com/user-attachments/assets/fbc2a595-4454-47b4-a1de-7f05a082f6b0
 
 Both downloads include optional English captions.
 
